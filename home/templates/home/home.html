@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row my-5">
+        <div class="col-lg-12">
+            <div class="jumbotron bg-light p-5 rounded-lg">
+                <h1 class="display-4">Welcome to Our Store</h1>
+                <p class="lead">Discover amazing products at great prices</p>
+                <a class="btn btn-primary btn-lg" href="{% url 'home:product_list' %}" role="button">Shop Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    {% if categories %}
+    <div class="row my-5">
+        <div class="col-lg-12">
+            <h2 class="mb-4">Browse Categories</h2>
+            <div class="row">
+                {% for category in categories %}
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ category.name }}</h5>
+                            <p class="card-text">{{ category.description|truncatewords:10 }}</p>
+                            <a href="{% url 'home:product_list' %}?category={{ category.slug }}" class="btn btn-sm btn-outline-primary">View Products</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Featured Products Section -->
+    {% if products %}
+    <div class="row my-5">
+        <div class="col-lg-12">
+            <h2 class="mb-4">Featured Products</h2>
+            <div class="row">
+                {% for product in products %}
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 product-card">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                        {% else %}
+                        <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 250px;">
+                            <span class="text-white">No Image</span>
+                        </div>
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ product.name }}</h5>
+                            <p class="card-text text-muted">{{ product.category.name }}</p>
+                            <p class="text-danger font-weight-bold">${{ product.price }}</p>
+                            {% if product.stock > 0 %}
+                            <span class="badge badge-success">In Stock</span>
+                            {% else %}
+                            <span class="badge badge-danger">Out of Stock</span>
+                            {% endif %}
+                        </div>
+                        <div class="card-footer bg-white border-0">
+                            <a href="{% url 'home:product_detail' product.slug %}" class="btn btn-primary btn-block">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

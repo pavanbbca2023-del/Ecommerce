@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categories - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="mb-5">
+        <h1 class="display-4 mb-3">Browse Categories</h1>
+        <p class="lead text-muted">Explore our wide range of product categories</p>
+    </div>
+
+    {% if categories %}
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+            <div class="card h-100 shadow-sm category-card border-0 overflow-hidden">
+                <!-- Category Color Background -->
+                <div class="category-header" style="height: 150px; background: linear-gradient(135deg, {% cycle '#667eea' '#764ba2' '#f093fb' '#4facfe' %}) 0%, {% cycle '#764ba2' '#667eea' '#4facfe' '#f093fb' %}) 100%;">
+                    <div class="d-flex align-items-center justify-content-center h-100">
+                        <h3 class="text-white text-center" style="font-size: 2.5rem;">
+                            {% if 'Electronics' in category.name %}📱{% elif 'Clothing' in category.name %}👕{% elif 'Books' in category.name %}📚{% elif 'Home' in category.name %}🏡{% else %}📦{% endif %}
+                        </h3>
+                    </div>
+                </div>
+                
+                <div class="card-body">
+                    <h5 class="card-title font-weight-bold">{{ category.name }}</h5>
+                    <p class="card-text text-muted small">{{ category.description }}</p>
+                    
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="badge badge-primary badge-pill">{{ category.products.count }} products</span>
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-white border-top-0">
+                    <a href="{% url 'home:product_list' %}?category={{ category.slug }}" class="btn btn-primary btn-sm btn-block">
+                        Browse Products
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="alert alert-info" role="alert">
+        <h4 class="alert-heading">No Categories</h4>
+        <p>There are currently no categories available. Please check back later.</p>
+    </div>
+    {% endif %}
+
+    <!-- Featured Categories Stats -->
+    <div class="row mt-5 pt-5 border-top">
+        <div class="col-md-3 text-center mb-4">
+            <h3 class="text-primary">{{ categories.count }}</h3>
+            <p class="text-muted">Categories</p>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+            <h3 class="text-success">{% load tz %}{% with total_products=categories.0.products.all|length %}{{ total_products }}{% endwith %}</h3>
+            <p class="text-muted">Total Products</p>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+            <h3 class="text-warning">24/7</h3>
+            <p class="text-muted">Customer Support</p>
+        </div>
+        <div class="col-md-3 text-center mb-4">
+            <h3 class="text-danger">🚚</h3>
+            <p class="text-muted">Free Shipping</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .category-card {
+        transition: all 0.3s ease;
+    }
+    
+    .category-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    .category-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+    }
+</style>
+{% endblock %}

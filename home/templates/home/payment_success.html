@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment Success - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="alert alert-success">
+        <h4 class="alert-heading">Payment Successful!</h4>
+        <p>Your order #{{ order.id }} has been placed and marked as paid.</p>
+        <hr>
+        <p class="mb-0">Total: ${{ order.total }}</p>
+    </div>
+
+    <a href="{% url 'home:home' %}" class="btn btn-primary">Continue Shopping</a>
+</div>
+{% endblock %}

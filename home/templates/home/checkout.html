@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h2>Checkout</h2>
+
+    {% if items %}
+    <ul class="list-group mb-4">
+        {% for item in items %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <h6>{{ item.product.name }}</h6>
+                <small class="text-muted">Qty: {{ item.qty }}</small>
+            </div>
+            <span>${{ item.subtotal }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <div class="mb-4 d-flex justify-content-between align-items-center">
+        <h4>Total:</h4>
+        <h4 class="text-danger">${{ total }}</h4>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <p>This store uses a mock payment gateway for testing. Click Pay to create an order and mark it as paid.</p>
+        <button type="submit" class="btn btn-success">Pay ${{ total }}</button>
+        <a href="{% url 'home:view_cart' %}" class="btn btn-secondary ml-2">Back to Cart</a>
+    </form>
+    {% else %}
+    <div class="alert alert-info">Your cart is empty.</div>
+    {% endif %}
+</div>
+{% endblock %}
